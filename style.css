@@ -67,3 +67,20 @@ h1{
     transform: translateY(-10px);
 }
 
+/* Keep the active control visible for keyboard users. */
+.button:focus-visible,
+#screen:focus-visible {
+    outline: 3px solid #ffd54f;
+    outline-offset: 3px;
+}
+
+/* Respect the user's system motion preference. */
+@media (prefers-reduced-motion: reduce) {
+    .button {
+        transition: none;
+    }
+
+    .button:hover {
+        transform: none;
+    }
+}
